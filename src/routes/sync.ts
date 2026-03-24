@@ -32,8 +32,8 @@ router.get('/pull', async (req, res) => {
       });
 
       changes[key] = {
-        created: docs.filter(doc => doc.createdAt > lastTimestamp),
-        updated: docs.filter(doc => doc.createdAt <= lastTimestamp),
+        created: docs.filter((doc: any) => doc.createdAt > lastTimestamp),
+        updated: docs.filter((doc: any) => doc.createdAt <= lastTimestamp),
         deleted: [] // Soft delete logic not implemented yet
       };
     }
